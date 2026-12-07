@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Portfolio | Your Name</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #C97999;
+  --pink-soft: #F7E9EE;
+  --pink-mid: #E5B8C9;
+  --mauve: #633F53;
+  --dark: #292630;
+  --text: #554B54;
+  --white: #FFFCFA;
+  --line: #EEDCE4;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--white);
+  color:var(--text);
+  line-height:1.7;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,252,250,.96);
+  backdrop-filter:blur(12px);
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:var(--mauve);
+  font-weight:bold;
+}
+
+nav ul {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  list-style:none;
+  gap:17px;
+}
+
+nav a {
+  color:var(--dark);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:600;
+  transition:.3s;
+}
+
+nav a:hover { color:var(--pink); }
+
+section { padding:85px 10%; scroll-margin-top:70px; }
+
+h1,h2,h3 { color:var(--dark); }
+
+h1,h2 {
+  font-family:'Playfair Display',serif;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.section-heading small {
+  color:var(--pink);
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.section-heading h2 {
+  font-size:38px;
+  margin-top:5px;
+}
+
+.section-heading p {
+  max-width:550px;
+  margin:8px auto 0;
+  font-size:14px;
+}
+
+.hero {
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:45px;
+  background:linear-gradient(120deg,#FFFCFA,#F7E9EE);
+}
+
+.hero-content { max-width:600px; }
+
+.eyebrow {
+  color:var(--pink);
+  letter-spacing:3px;
+  font-weight:bold;
+  font-size:12px;
+}
+
+.hero h1 {
+  font-size:clamp(43px,6vw,68px);
+  line-height:1.2;
+  margin:18px 0;
+}
+
+.hero h1 span { color:var(--pink); }
+
+.hero p { max-width:520px; margin-bottom:27px; }
+
+.profile {
+  width:280px;
+  height:350px;
+  flex-shrink:0;
+  border-radius:150px 150px 25px 25px;
+  border:8px solid white;
+  background:var(--pink-mid);
+  box-shadow:0 15px 40px #633F5320;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  color:var(--mauve);
+}
+
+.profile img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:inherit;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--mauve);
+  color:white;
+  text-decoration:none;
+  padding:12px 25px;
+  border-radius:30px;
+  font-weight:600;
+  font-size:13px;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:var(--pink);
+  transform:translateY(-3px);
+}
+
+.btn-outline {
+  background:transparent;
+  border:1px solid var(--mauve);
+  color:var(--mauve);
+  margin-left:8px;
+}
+
+.about { background:white; }
+
+.about-content {
+  max-width:780px;
+  margin:auto;
+  text-align:center;
+}
+
+.about-content p { margin-bottom:16px; }
+
+.highlight {
+  color:var(--pink);
+  font-weight:bold;
+}
+
+.education { background:var(--pink-soft); }
+
+.timeline {
+  max-width:750px;
+  margin:auto;
+  border-left:2px solid var(--pink);
+  padding-left:28px;
+}
+
+.timeline-item {
+  background:white;
+  padding:23px;
+  border-radius:12px;
+  margin-bottom:20px;
+  position:relative;
+  box-shadow:0 5px 20px #633F5309;
+}
+
+.timeline-item:before {
+  content:"";
+  position:absolute;
+  left:-36px;
+  top:28px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--pink);
+  border:3px solid white;
+}
+
+.timeline-item h3 {
+  color:var(--mauve);
+  font-family:'Playfair Display',serif;
+}
+
+.date {
+  color:var(--pink);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.skills { background:white; }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:25px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px #633F5315;
+}
+
+.card h3 {
+  color:var(--mauve);
+  font-family:'Playfair Display',serif;
+  margin-bottom:8px;
+}
+
+.symbol {
+  font-size:27px;
+  margin-bottom:10px;
+}
+
+.card p { font-size:13px; }
+
+.work { background:var(--pink-soft); }
+
+.organization { background:white; }
+
+.projects { background:var(--dark); }
+
+.projects .section-heading h2 { color:white; }
+.projects .section-heading p { color:#D8CFD6; }
+
+.project-card {
+  background:#38333F;
+  border:1px solid #514654;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.project-card:hover { transform:translateY(-5px); }
+
+.project-image {
+  height:145px;
+  background:linear-gradient(135deg,#633F53,#C97999);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  font-size:40px;
+}
+
+.project-info { padding:23px; }
+
+.project-info h3 {
+  color:#F0C6D6;
+  font-family:'Playfair Display',serif;
+  margin-bottom:9px;
+}
+
+.project-info p {
+  color:#E0D8DF;
+  font-size:13px;
+}
+
+.tag {
+  display:inline-block;
+  background:#594354;
+  color:#F2C9D9;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:10px;
+  margin-top:13px;
+}
+
+.certificates { background:var(--pink-soft); }
+
+.certificate {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:25px;
+}
+
+.certificate h3 {
+  color:var(--mauve);
+  font-family:'Playfair Display',serif;
+}
+
+.contact {
+  background:linear-gradient(120deg,#F7E9EE,#FFFCFA);
+  text-align:center;
+}
+
+.contact-box { max-width:600px; margin:auto; }
+
+.contact-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:25px;
+}
+
+.contact-links a {
+  color:var(--mauve);
+  text-decoration:none;
+  border:1px solid var(--pink-mid);
+  background:white;
+  padding:10px 21px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.contact-links a:hover {
+  background:var(--mauve);
+  color:white;
+}
+
+footer {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+}
+
+@media(max-width:850px) {
+  nav { flex-direction:column; gap:12px; }
+  nav ul { justify-content:center; gap:12px; }
+  nav a { font-size:11px; }
+  section { padding:65px 7%; }
+  .hero { flex-direction:column-reverse; text-align:center; padding-top:60px; }
+  .profile { width:220px; height:270px; }
+  .hero p { margin-left:auto; margin-right:auto; }
+  .btn-outline { margin-top:10px; }
+}
+
+@media(max-width:480px) {
+  .section-heading h2 { font-size:31px; }
+  .hero h1 { font-size:42px; }
+  nav ul { gap:9px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Your Name ♡</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Experience</a></li>
+    <li><a href="#organization">Organization</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- 1. HOME -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
+    <h1>Hello, I'm <span>[Your Name]</span></h1>
+    <p>
+      A student passionate about science, research,
+      innovation, and continuous learning.
+      Exploring knowledge, creating impact, and growing every day.
+    </p>
+    <a href="#about" class="btn">Explore My Portfolio</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+  </div>
+
+  <div class="profile">
+    <span>YOUR PHOTO HERE ♡</span>
+  </div>
+</section>
+
+<!-- 2. ABOUT ME -->
+<section class="about" id="about">
+  <div class="section-heading">
+    <small>GET TO KNOW ME</small>
+    <h2>About Me</h2>
+  </div>
+  <div class="about-content">
+    <p>
+      Hello! I'm <span class="highlight">[Your Name]</span>,
+      a student of [Your Study Program] at [University Name].
+    </p>
+    <p>
+      I have an interest in chemistry, scientific research,
+      material science, and data analysis. I enjoy exploring
+      scientific problems, conducting experiments, and
+      interpreting research results.
+    </p>
+    <p>
+      I am continuously developing my technical and interpersonal
+      skills through academic activities, organizational experiences,
+      and research projects.
+    </p>
+  </div>
+</section>
+
+<!-- 3. EDUCATION -->
+<section class="education" id="education">
+  <div class="section-heading">
+    <small>MY ACADEMIC JOURNEY</small>
+    <h2>Education</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="date">[YEAR – PRESENT]</span>
+      <h3>[University Name]</h3>
+      <p>[Study Program / Major]</p>
+      <p>[Relevant academic achievements]</p>
+    </div>
+    <div class="timeline-item">
+      <span class="date">[YEAR – YEAR]</span>
+      <h3>[Senior High School]</h3>
+      <p>[School Name]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-heading">
+    <small>MY EXPERTISE</small>
+    <h2>Skills & Competencies</h2>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">⚗️</div>
+      <h3>Laboratory Skills</h3>
+      <p>Experimental procedures, sample preparation, laboratory techniques, and chemical analysis.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">📊</div>
+      <h3>Data Analysis</h3>
+      <p>Statistical analysis, data processing, interpretation, and scientific visualization.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">💻</div>
+      <h3>Microsoft Office</h3>
+      <p>Microsoft Excel, Word, PowerPoint, and scientific documentation.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🔬</div>
+      <h3>Characterization</h3>
+      <p>Understanding and interpreting material characterization data.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🧠</div>
+      <h3>Soft Skills</h3>
+      <p>Critical thinking, teamwork, communication, and problem solving.</p>
+    </div>
+    <div class="card">
+      <div class="symbol">🌐</div>
+      <h3>Digital Skills</h3>
+      <p>[Add software, programming languages, or other tools.]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WORK EXPERIENCE -->
+<section class="work" id="work">
+  <div class="section-heading">
+    <small>MY PROFESSIONAL JOURNEY</small>
+    <h2>Work Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="date">[MONTH YEAR – MONTH YEAR]</span>
+      <h3>[Position / Job Title]</h3>
+      <p><b>[Company / Institution]</b></p>
+      <p>[Describe your responsibilities, contributions, and achievements.]</p>
+    </div>
+    <div class="timeline-item">
+      <span class="date">[MONTH YEAR – MONTH YEAR]</span>
+      <h3>[Internship / Other Experience]</h3>
+      <p><b>[Organization / Institution]</b></p>
+      <p>[Describe your experience and what you learned.]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ORGANIZATION -->
+<section class="organization" id="organization">
+  <div class="section-heading">
+    <small>BEYOND THE CLASSROOM</small>
+    <h2>Organization & Leadership</h2>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="symbol">✦</div>
+      <h3>[Organization Name]</h3>
+      <p><b>[Position / Division]</b></p>
+      <p>[Year]</p>
+      <p>[Describe your role, activities, and contributions.]</p>
+    </div>
+    <div class="card">
+      <div class="symbol">♡</div>
+      <h3>[Committee / Event Name]</h3>
+      <p><b>[Committee Position]</b></p>
+      <p>[Year]</p>
+      <p>[Describe your responsibilities and achievements.]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. RESEARCH & PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-heading">
+    <small>MY WORK & RESEARCH</small>
+    <h2>Research & Projects</h2>
+    <p>A collection of academic research, experiments, and projects.</p>
+  </div>
+  <div class="grid">
+    <div class="project-card">
+      <div class="project-image">🧪</div>
+      <div class="project-info">
+        <h3>Adsorption Research</h3>
+        <p>[Describe the adsorption research, target pollutant, adsorbent, methods, and results.]</p>
+        <span class="tag">Research</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image">🌿</div>
+      <div class="project-info">
+        <h3>Biochar Development</h3>
+        <p>[Describe biochar preparation, modification, and its potential applications.]</p>
+        <span class="tag">Material Science</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image">🔬</div>
+      <div class="project-info">
+        <h3>Material Characterization</h3>
+        <p>[Describe characterization techniques such as XRD, BET, FTIR, or other analyses.]</p>
+        <span class="tag">Characterization</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-image">📈</div>
+      <div class="project-info">
+        <h3>Data Analysis Project</h3>
+        <p>[Describe statistical processing, visualization, or data interpretation.]</p>
+        <span class="tag">Data Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CERTIFICATES -->
+<section class="certificates" id="certificates">
+  <div class="section-heading">
+    <small>MY ACHIEVEMENTS</small>
+    <h2>Certificates & Awards</h2>
+  </div>
+  <div class="grid">
+    <div class="certificate">
+      <div class="symbol">🏅</div>
+      <h3>[Certificate Name]</h3>
+      <p>[Organizer / Institution]</p>
+      <p>[Year]</p>
+    </div>
+    <div class="certificate">
+      <div class="symbol">🎓</div>
+      <h3>[Training / Workshop]</h3>
+      <p>[Organizer / Institution]</p>
+      <p>[Year]</p>
+    </div>
+    <div class="certificate">
+      <div class="symbol">✦</div>
+      <h3>[Award / Achievement]</h3>
+      <p>[Organizer / Institution]</p>
+      <p>[Year]</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-heading">
+    <small>LET'S CONNECT</small>
+    <h2>Get In Touch</h2>
+  </div>
+  <div class="contact-box">
+    <p>
+      Thank you for visiting my portfolio!
+      Feel free to reach out for collaboration,
+      academic discussions, and professional opportunities.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:your@email.com">Email ↗</a>
+      <a href="https://linkedin.com/in/yourusername" target="_blank">LinkedIn ↗</a>
+      <a href="https://github.com/yourusername" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 [Your Name] · Designed with ♡
+</footer>
+
+</body>
+</html>
