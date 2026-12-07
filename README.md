@@ -1,2 +1,2 @@
-# zazenjc.github.io
+# zazenijc.github.io
 Personal Portfolio Website
