@@ -301,21 +301,24 @@ h1,h2 {
   border-radius:15px;
   overflow:hidden;
   transition:.3s;
+  max-width:420px;
+  width:100%;
+  margin:30px auto;
 }
 
 .project-card:hover { transform:translateY(-5px); }
 
 .project-image {
-  height:145px;
-  background:linear-gradient(135deg,#633F53,#C97999);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:white;
-  font-size:40px;
   width:100%;
   aspect-ratio:4/3;
   overflow:hidden;
+}
+
+.project-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
 .project-info { padding:23px; }
